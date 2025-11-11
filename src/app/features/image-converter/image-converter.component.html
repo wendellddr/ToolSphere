@@ -1,0 +1,141 @@
+<section class="converter">
+  <header class="converter__header">
+    <h2>{{ 'converter.title' | translate }}</h2>
+    <p>{{ 'converter.subtitle' | translate }}</p>
+  </header>
+
+  <div
+    class="converter__dropzone"
+    (click)="onDropzoneClick()"
+    (drop)="onDrop($event)"
+    (dragover)="onDragOver($event)"
+  >
+    <input
+      #fileInput
+      type="file"
+      multiple
+      accept="image/png,image/jpeg,image/jpg,image/webp"
+      [attr.aria-label]="'converter.dropHint' | translate"
+      hidden
+      (change)="onFileSelected($event)"
+    />
+    <div class="converter__dropzone-content">
+      <span class="converter__dropzone-icon">📁</span>
+      <p>
+        {{ 'converter.dropHint' | translate }}
+      </p>
+      <span>{{ 'converter.dropInfo' | translate }}</span>
+    </div>
+  </div>
+
+  <div class="converter__options">
+    <label class="select">
+      <span>{{ 'converter.outputFormat' | translate }}</span>
+      <select [(ngModel)]="selectedFormat" (change)="onFormatChange()">
+        @for (option of targets; track option.value) {
+          <option [value]="option.value">{{ option.labelKey | translate }}</option>
+        }
+      </select>
+    </label>
+
+    @if (supportsQuality) {
+      <label class="slider">
+        <span>{{ 'converter.quality' | translate }} ({{ (quality * 100) | number: '1.0-0' }}%)</span>
+        <input
+          type="range"
+          min="0.5"
+          max="1"
+          step="0.05"
+          [(ngModel)]="quality"
+          (change)="onQualityChange()"
+        />
+      </label>
+    }
+  </div>
+
+  @if (errorMessage) {
+    <div class="alert alert--error">
+      {{ errorMessage }}
+    </div>
+  }
+
+  @if (hasItems) {
+    <div class="items">
+      @for (item of items; track item.id) {
+        <article class="item" [attr.data-status]="item.status">
+          <header class="item__header">
+            <div class="item__title">
+              <h3>{{ item.name }}</h3>
+              <p>{{ item.file.type.toUpperCase() }} · {{ formatBytes(item.file.size) }}</p>
+            </div>
+            <div class="item__status">
+              <span class="badge" [ngSwitch]="item.status">
+                <ng-container *ngSwitchCase="'processing'">{{ 'converter.status.processing' | translate }}</ng-container>
+                <ng-container *ngSwitchCase="'done'">{{ 'converter.status.done' | translate }}</ng-container>
+                <ng-container *ngSwitchCase="'error'">{{ 'converter.status.error' | translate }}</ng-container>
+                <ng-container *ngSwitchDefault>{{ 'converter.status.pending' | translate }}</ng-container>
+              </span>
+            </div>
+            <button class="item__remove" type="button" (click)="removeItem(item.id)" aria-label="Remove">
+              ×
+            </button>
+          </header>
+
+          <div class="item__body">
+            <figure>
+              <span class="figure__label">{{ 'converter.labels.original' | translate }}</span>
+              <img [src]="item.sourceUrl" [alt]="item.name" />
+            </figure>
+            <figure>
+              <span class="figure__label">{{ 'converter.labels.converted' | translate }}</span>
+              @if (item.status === 'processing') {
+                <div class="loader">
+                  <span class="loader__spinner"></span>
+                  <span>{{ 'converter.labels.processing' | translate }}</span>
+                </div>
+              } @else if (item.status === 'done' && item.outputUrl) {
+                <img [src]="item.outputUrl" [alt]="item.name + ' converted'" />
+              } @else if (item.status === 'error') {
+                <p class="item__error">{{ item.errorMessage }}</p>
+              } @else {
+                <p class="item__placeholder">{{ 'converter.labels.pending' | translate }}</p>
+              }
+            </figure>
+          </div>
+
+          <footer class="item__actions">
+            <button
+              class="button button--ghost"
+              type="button"
+              (click)="retryItem(item.id)"
+              [disabled]="item.status === 'processing'"
+            >
+              {{ 'converter.actions.retry' | translate }}
+            </button>
+            <button
+              class="button button--primary"
+              type="button"
+              (click)="downloadItem(item.id)"
+              [disabled]="item.status !== 'done' || !item.outputUrl"
+            >
+              {{ 'converter.actions.download' | translate }}
+            </button>
+          </footer>
+        </article>
+      }
+    </div>
+  } @else {
+    <div class="converter__empty">
+      <p>{{ 'converter.empty' | translate }}</p>
+    </div>
+  }
+
+  <div class="converter__actions" *ngIf="hasItems">
+    <button class="button button--primary" type="button" (click)="downloadAll()" [disabled]="!canDownloadAll">
+      {{ 'converter.actions.downloadAll' | translate }}
+    </button>
+    <button class="button button--ghost" type="button" (click)="clear()" [disabled]="processing">
+      {{ 'converter.actions.clear' | translate }}
+    </button>
+  </div>
+</section>

@@ -1,0 +1,161 @@
+{
+  "app": {
+    "tagline": "Instant tools, right in your browser.",
+    "about": "About ToolSphere"
+  },
+  "navigation": {
+    "home": "Home",
+    "tools": "Tools",
+    "about": "About",
+    "roadmap": "Roadmap"
+  },
+  "hero": {
+    "headline": "Your creative toolbox in seconds",
+    "subtitle": "Transform images, audio, and documents without leaving the browser. Choose a tool and start right away."
+  },
+  "tool": {
+    "featureLabel": "Currently highlighted",
+    "open": "Open tool",
+    "learnMore": "Learn more",
+    "badge": {
+      "popular": "Popular"
+    }
+  },
+  "tools": {
+    "prismacut": {
+      "title": "Remove Image Backgrounds (PrismaCut)",
+      "description": "Cut out the subject from any photo locally and export a clean PNG with transparent background in seconds."
+    },
+    "formatSwitch": {
+      "title": "Convert Image Formats (PNG · JPG · WebP)",
+      "description": "Turn your pictures into the format you need. Upload once, download optimized batches with the quality you prefer."
+    },
+    "youtubeExtractor": {
+      "title": "Download YouTube Audio or Video",
+      "description": "Paste a YouTube link to grab the original MP3 or MP4 without relying on third-party sites."
+    }
+  },
+  "toolsMenu": {
+    "moreOptions": "Explore our tools"
+  },
+  "prismacut": {
+    "title": "Remove the background of your images in seconds",
+    "cta": {
+      "drag": "Drag & drop",
+      "or": "or",
+      "browse": "browse file"
+    },
+    "hint": "PNG, JPG or WebP up to 20 MB",
+    "original": "Original",
+    "output": "Background removed",
+    "status": {
+      "processing": "processing…",
+      "ready": "Done!"
+    },
+    "error": {
+      "format": "Unsupported format. Use PNG, JPG or WebP.",
+      "size": "File too large. Maximum size: 20 MB.",
+      "generic": "Could not remove the background. Try another image."
+    },
+    "actions": {
+      "download": "Download PNG",
+      "new": "New image"
+    },
+    "footer": "Powered by AI in your browser · No files are uploaded."
+  },
+  "converter": {
+    "title": "Format Switch",
+    "subtitle": "Convert one or more images between PNG, JPG or WebP while keeping quality.",
+    "dropHint": "Drag your images or click to browse",
+    "dropInfo": "PNG, JPG or WebP — recommended max size: 20 MB per file.",
+    "outputFormat": "Output format",
+    "quality": "Quality",
+    "errors": {
+      "partial": "Some files were ignored. Accepted formats: PNG, JPG and WebP.",
+      "single": "Unsupported format. Use PNG, JPG or WebP."
+    },
+    "labels": {
+      "original": "Original",
+      "converted": "Converted",
+      "pending": "Waiting for conversion…",
+      "processing": "converting…"
+    },
+    "status": {
+      "pending": "Pending",
+      "processing": "Processing",
+      "done": "Ready",
+      "error": "Error"
+    },
+    "actions": {
+      "retry": "Retry",
+      "download": "Download",
+      "downloadAll": "Download all",
+      "clear": "Clear list"
+    },
+    "empty": "Add your images to start batch conversion.",
+    "formats": {
+      "png": "PNG",
+      "jpg": "JPG",
+      "webp": "WebP"
+    }
+  },
+  "about": {
+    "headline": "Tools that respect your privacy and speed up your workflow",
+    "highlights": [
+      {
+        "title": "100% local operations",
+        "description": "All conversions and edits happen in your browser. Your files never leave your device."
+      },
+      {
+        "title": "Modular components",
+        "description": "Each tool loads on demand, keeping performance tight as the hub grows."
+      },
+      {
+        "title": "Transparent roadmap",
+        "description": "Vote for upcoming tools. New utilities (video, documents, automation) land every quarter."
+      }
+    ],
+    "roadmap": {
+      "title": "Next steps",
+      "intro": "We move in short cycles. Here’s what we’re building together.",
+      "phases": [
+        { "phase": "Phase 1 · Now", "copy": "Image hub with PrismaCut + Format Switch ready for use." },
+        { "phase": "Phase 2 · Next", "copy": "More client-side tools: QR codes, watermarking, favicon generator." },
+        { "phase": "Phase 3 · Later", "copy": "Light backend for media downloads, queued jobs and a freemium plan." }
+      ],
+      "cta": "View full roadmap"
+    }
+  },
+  "youtubeExtractor": {
+    "title": "Download YouTube audio or video in one click",
+    "subtitle": "Use yt-dlp locally to grab the original media without depending on third-party websites.",
+    "messages": {
+      "intro": "Paste a YouTube URL, pick MP3 or MP4, and we will process it on your machine.",
+      "processing": "Fetching media… this may take a few seconds.",
+      "downloading": "Downloading… {{ percent }}%",
+      "success": "Download ready: {{ fileName }}"
+    },
+    "form": {
+      "label": "YouTube URL",
+      "placeholder": "https://www.youtube.com/watch?v=...",
+      "hint": "Supports standard videos, Shorts and Music links. Playlists are ignored.",
+      "submitAudio": "Download MP3",
+      "submitVideo": "Download MP4",
+      "processing": "Downloading…"
+    },
+    "modes": {
+      "legend": "Choose format",
+      "audio": "Audio (MP3)",
+      "video": "Video (MP4)"
+    },
+    "errors": {
+      "empty": "Paste a YouTube URL before downloading.",
+      "invalidUrl": "This link is not a valid YouTube address.",
+      "generic": "We couldn't download this video. Try again with another link.",
+      "emptyFile": "yt-dlp did not produce any file. Try again shortly."
+    },
+    "disclaimer": "Requires yt-dlp and ffmpeg installed on the server where this API runs.",
+    "lastDownload": "Last file: {{ fileName }}"
+  }
+}
+

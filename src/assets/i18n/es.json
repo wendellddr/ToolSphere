@@ -1,0 +1,161 @@
+{
+  "app": {
+    "tagline": "Herramientas instantáneas, directamente en tu navegador.",
+    "about": "Acerca de ToolSphere"
+  },
+  "navigation": {
+    "home": "Inicio",
+    "tools": "Herramientas",
+    "about": "Acerca de",
+    "roadmap": "Roadmap"
+  },
+  "hero": {
+    "headline": "Tu caja creativa en segundos",
+    "subtitle": "Transforma imágenes, audio y documentos sin salir del navegador. Elige una herramienta y empieza ya."
+  },
+  "tool": {
+    "featureLabel": "Destacado ahora",
+    "open": "Abrir herramienta",
+    "learnMore": "Más información",
+    "badge": {
+      "popular": "Popular"
+    }
+  },
+  "tools": {
+    "prismacut": {
+      "title": "Quitar Fondo de Imagen (PrismaCut)",
+      "description": "Recorta el sujeto de cualquier foto directamente en el navegador y descarga un PNG transparente en segundos."
+    },
+    "formatSwitch": {
+      "title": "Convertir Formatos de Imagen (PNG · JPG · WebP)",
+      "description": "Convierte tus imágenes al formato adecuado. Sube una vez y descarga lotes optimizados con la calidad que prefieras."
+    },
+    "youtubeExtractor": {
+      "title": "Descargar Audio o Video de YouTube",
+      "description": "Pega el enlace de YouTube para obtener el MP3 o MP4 original sin depender de servicios externos."
+    }
+  },
+  "toolsMenu": {
+    "moreOptions": "Explora nuestras herramientas"
+  },
+  "prismacut": {
+    "title": "Elimina el fondo de tus imágenes en segundos",
+    "cta": {
+      "drag": "Arrastra y suelta",
+      "or": "o",
+      "browse": "buscar archivo"
+    },
+    "hint": "PNG, JPG o WebP hasta 20 MB",
+    "original": "Original",
+    "output": "Fondo eliminado",
+    "status": {
+      "processing": "procesando…",
+      "ready": "¡Listo!"
+    },
+    "error": {
+      "format": "Formato no soportado. Usa PNG, JPG o WebP.",
+      "size": "Archivo demasiado grande. Tamaño máximo: 20 MB.",
+      "generic": "No se pudo eliminar el fondo. Prueba con otra imagen."
+    },
+    "actions": {
+      "download": "Descargar PNG",
+      "new": "Nueva imagen"
+    },
+    "footer": "Impulsado por IA en tu navegador · Ningún archivo es enviado."
+  },
+  "converter": {
+    "title": "Format Switch",
+    "subtitle": "Convierte una o varias imágenes entre PNG, JPG o WebP manteniendo la calidad.",
+    "dropHint": "Arrastra tus imágenes o haz clic para explorar",
+    "dropInfo": "PNG, JPG o WebP — tamaño máximo recomendado: 20 MB por archivo.",
+    "outputFormat": "Formato de salida",
+    "quality": "Calidad",
+    "errors": {
+      "partial": "Algunos archivos fueron ignorados. Formatos aceptados: PNG, JPG y WebP.",
+      "single": "Formato no soportado. Usa PNG, JPG o WebP."
+    },
+    "labels": {
+      "original": "Original",
+      "converted": "Convertido",
+      "pending": "Esperando conversión…",
+      "processing": "convirtiendo…"
+    },
+    "status": {
+      "pending": "Pendiente",
+      "processing": "Procesando",
+      "done": "Listo",
+      "error": "Error"
+    },
+    "actions": {
+      "retry": "Reintentar",
+      "download": "Descargar",
+      "downloadAll": "Descargar todo",
+      "clear": "Vaciar lista"
+    },
+    "empty": "Añade tus imágenes para comenzar la conversión por lotes.",
+    "formats": {
+      "png": "PNG",
+      "jpg": "JPG",
+      "webp": "WebP"
+    }
+  },
+  "about": {
+    "headline": "Herramientas que respetan tu privacidad y aceleran tu flujo",
+    "highlights": [
+      {
+        "title": "Operaciones 100% locales",
+        "description": "Todas las conversiones y ediciones suceden en tu navegador. Tus archivos nunca salen del dispositivo."
+      },
+      {
+        "title": "Componentes modulares",
+        "description": "Cada herramienta carga bajo demanda, manteniendo el rendimiento a medida que el hub crece."
+      },
+      {
+        "title": "Roadmap transparente",
+        "description": "Vota por las próximas herramientas. Nuevas utilidades (video, documentos, automatizaciones) llegan cada ciclo."
+      }
+    ],
+    "roadmap": {
+      "title": "Próximos pasos",
+      "intro": "Evolucionamos en ciclos cortos. Compartimos lo que está en desarrollo para priorizar contigo.",
+      "phases": [
+        { "phase": "Fase 1 · Ahora", "copy": "Hub de imágenes con PrismaCut + Format Switch listo para usar." },
+        { "phase": "Fase 2 · Próxima", "copy": "Más herramientas client-side: QR Codes, marcas de agua, generador de favicon." },
+        { "phase": "Fase 3 · Después", "copy": "Backend ligero para descargas, cola de tareas y plan freemium." }
+      ],
+      "cta": "Ver roadmap completo"
+    }
+  },
+  "youtubeExtractor": {
+    "title": "Descarga audio o video de YouTube con un clic",
+    "subtitle": "Usa yt-dlp localmente para obtener el archivo original sin depender de servicios externos.",
+    "messages": {
+      "intro": "Pega la URL de YouTube, elige MP3 o MP4 y lo procesamos en tu equipo.",
+      "processing": "Obteniendo el archivo… puede tardar unos segundos.",
+      "downloading": "Descargando… {{ percent }}%",
+      "success": "Descarga lista: {{ fileName }}"
+    },
+    "form": {
+      "label": "URL de YouTube",
+      "placeholder": "https://www.youtube.com/watch?v=...",
+      "hint": "Compatible con videos normales, Shorts y enlaces de YouTube Music. Las playlists se ignoran.",
+      "submitAudio": "Descargar MP3",
+      "submitVideo": "Descargar MP4",
+      "processing": "Descargando…"
+    },
+    "modes": {
+      "legend": "Elige el formato",
+      "audio": "Audio (MP3)",
+      "video": "Video (MP4)"
+    },
+    "errors": {
+      "empty": "Pega una URL de YouTube antes de descargar.",
+      "invalidUrl": "Este enlace no parece ser una dirección válida de YouTube.",
+      "generic": "No pudimos descargar este video. Intenta nuevamente con otro enlace.",
+      "emptyFile": "yt-dlp no generó ningún archivo. Inténtalo de nuevo en unos momentos."
+    },
+    "disclaimer": "Necesitas tener yt-dlp y ffmpeg instalados en el servidor donde corre la API.",
+    "lastDownload": "Último archivo: {{ fileName }}"
+  }
+}
+

@@ -1,0 +1,161 @@
+{
+  "app": {
+    "tagline": "Ferramentas instantâneas, direto no seu navegador.",
+    "about": "Sobre o ToolSphere"
+  },
+  "navigation": {
+    "home": "Início",
+    "tools": "Ferramentas",
+    "about": "Sobre",
+    "roadmap": "Roadmap"
+  },
+  "hero": {
+    "headline": "Seu conjunto criativo em segundos",
+    "subtitle": "Transforme imagens, áudio e documentos sem sair do navegador. Escolha uma ferramenta e comece agora."
+  },
+  "tool": {
+    "featureLabel": "Em destaque agora",
+    "open": "Abrir ferramenta",
+    "learnMore": "Saiba mais",
+    "badge": {
+      "popular": "Popular"
+    }
+  },
+  "tools": {
+    "prismacut": {
+      "title": "Remover Fundo de Imagem (PrismaCut)",
+      "description": "Recorte o destaque da foto direto no navegador e exporte um PNG transparente em segundos."
+    },
+    "formatSwitch": {
+      "title": "Converter Formatos de Imagem (PNG · JPG · WebP)",
+      "description": "Transforme suas imagens no formato certo. Faça upload uma vez, baixe em lote com a qualidade desejada."
+    },
+    "youtubeExtractor": {
+      "title": "Baixar Áudio ou Vídeo do YouTube",
+      "description": "Cole o link do YouTube para obter o MP3 ou MP4 original sem depender de sites externos."
+    }
+  },
+  "toolsMenu": {
+    "moreOptions": "Explore nossas ferramentas"
+  },
+  "prismacut": {
+    "title": "Remova o fundo das suas imagens em segundos",
+    "cta": {
+      "drag": "Arraste e solte",
+      "or": "ou",
+      "browse": "procurar arquivo"
+    },
+    "hint": "PNG, JPG ou WebP até 20 MB",
+    "original": "Original",
+    "output": "Fundo removido",
+    "status": {
+      "processing": "processando…",
+      "ready": "Pronto!"
+    },
+    "error": {
+      "format": "Formato não suportado. Use PNG, JPG ou WebP.",
+      "size": "Arquivo muito grande. Tamanho máximo: 20 MB.",
+      "generic": "Não foi possível remover o fundo. Tente outra imagem."
+    },
+    "actions": {
+      "download": "Baixar PNG",
+      "new": "Nova imagem"
+    },
+    "footer": "Powered by IA no seu navegador · Nenhum arquivo é enviado."
+  },
+  "converter": {
+    "title": "Format Switch",
+    "subtitle": "Converta uma ou várias imagens entre PNG, JPG ou WebP mantendo qualidade.",
+    "dropHint": "Arraste suas imagens ou clique para procurar",
+    "dropInfo": "PNG, JPG ou WebP — tamanho máximo recomendado: 20 MB por arquivo.",
+    "outputFormat": "Formato de saída",
+    "quality": "Qualidade",
+    "errors": {
+      "partial": "Alguns arquivos foram ignorados. Formatos aceitos: PNG, JPG e WebP.",
+      "single": "Formato não suportado. Utilize PNG, JPG ou WebP."
+    },
+    "labels": {
+      "original": "Original",
+      "converted": "Convertido",
+      "pending": "Aguardando conversão…",
+      "processing": "convertendo…"
+    },
+    "status": {
+      "pending": "Pendente",
+      "processing": "Processando",
+      "done": "Pronto",
+      "error": "Erro"
+    },
+    "actions": {
+      "retry": "Reprocessar",
+      "download": "Baixar",
+      "downloadAll": "Baixar todos",
+      "clear": "Limpar lista"
+    },
+    "empty": "Adicione suas imagens para começar a converter em lote.",
+    "formats": {
+      "png": "PNG",
+      "jpg": "JPG",
+      "webp": "WebP"
+    }
+  },
+  "about": {
+    "headline": "Ferramentas que respeitam sua privacidade e aceleram o seu fluxo",
+    "highlights": [
+      {
+        "title": "Operações 100% locais",
+        "description": "Todas as conversões e edições acontecem no navegador. Seus arquivos não saem do dispositivo."
+      },
+      {
+        "title": "Componentes modulares",
+        "description": "Cada ferramenta carrega sob demanda, mantendo desempenho mesmo com o hub crescendo."
+      },
+      {
+        "title": "Roadmap transparente",
+        "description": "Vote nas próximas ferramentas. Novas utilidades (vídeo, documentos, automações) chegam a cada ciclo."
+      }
+    ],
+    "roadmap": {
+      "title": "Próximos passos",
+      "intro": "Evoluímos em ciclos curtos. Compartilhamos o que está em desenvolvimento para priorizar com você.",
+      "phases": [
+        { "phase": "Fase 1 · Agora", "copy": "Hub de imagens com PrismaCut + Format Switch pronto para uso." },
+        { "phase": "Fase 2 · Próxima", "copy": "Mais ferramentas client-side: QR Codes, marca d’água, favicon builder." },
+        { "phase": "Fase 3 · Depois", "copy": "Backend leve para downloads, fila de tarefas e plano freemium." }
+      ],
+      "cta": "Ver roadmap completo"
+    }
+  },
+  "youtubeExtractor": {
+    "title": "Baixe áudio ou vídeo do YouTube em um clique",
+    "subtitle": "Use o yt-dlp localmente para baixar o arquivo original sem depender de sites externos.",
+    "messages": {
+      "intro": "Cole a URL do YouTube, escolha MP3 ou MP4 e nós processamos direto na sua máquina.",
+      "processing": "Buscando mídia… isso pode levar alguns segundos.",
+      "downloading": "Baixando… {{ percent }}%",
+      "success": "Download pronto: {{ fileName }}"
+    },
+    "form": {
+      "label": "URL do YouTube",
+      "placeholder": "https://www.youtube.com/watch?v=...",
+      "hint": "Suporta vídeos tradicionais, Shorts e links do YouTube Music. Playlists são ignoradas.",
+      "submitAudio": "Baixar MP3",
+      "submitVideo": "Baixar MP4",
+      "processing": "Baixando…"
+    },
+    "modes": {
+      "legend": "Escolha o formato",
+      "audio": "Áudio (MP3)",
+      "video": "Vídeo (MP4)"
+    },
+    "errors": {
+      "empty": "Cole uma URL do YouTube antes de baixar.",
+      "invalidUrl": "Esse link não parece ser uma URL válida do YouTube.",
+      "generic": "Não foi possível baixar este vídeo. Tente novamente com outro link.",
+      "emptyFile": "O yt-dlp não gerou nenhum arquivo. Tente outra vez em instantes."
+    },
+    "disclaimer": "É necessário ter yt-dlp e ffmpeg instalados no servidor onde a API roda.",
+    "lastDownload": "Último arquivo: {{ fileName }}"
+  }
+}
+

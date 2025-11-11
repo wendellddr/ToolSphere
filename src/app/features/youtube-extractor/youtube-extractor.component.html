@@ -1,0 +1,112 @@
+<div class="extractor">
+  <header class="extractor__header">
+    <p class="extractor__badge">YouTube</p>
+    <h1>{{ 'youtubeExtractor.title' | translate }}</h1>
+    <p class="extractor__subtitle">{{ 'youtubeExtractor.subtitle' | translate }}</p>
+  </header>
+
+  <section class="extractor__body">
+    <p class="extractor__intro">{{ 'youtubeExtractor.messages.intro' | translate }}</p>
+
+    <form class="extractor__form" (submit)="onSubmit($event)">
+      <label class="extractor__label" for="youtube-url">
+        {{ 'youtubeExtractor.form.label' | translate }}
+      </label>
+      <input
+        id="youtube-url"
+        type="url"
+        name="url"
+        [disabled]="isProcessing"
+        [(ngModel)]="url"
+        [placeholder]="'youtubeExtractor.form.placeholder' | translate"
+        required
+        autocomplete="off"
+      />
+      <p class="extractor__hint">{{ 'youtubeExtractor.form.hint' | translate }}</p>
+
+      <fieldset class="extractor__modes">
+        <legend>{{ 'youtubeExtractor.modes.legend' | translate }}</legend>
+        <label class="extractor__mode">
+          <input
+            type="radio"
+            name="mode"
+            value="audio"
+            [(ngModel)]="mode"
+            [disabled]="isProcessing"
+          />
+          <span>{{ 'youtubeExtractor.modes.audio' | translate }}</span>
+        </label>
+        <label class="extractor__mode">
+          <input
+            type="radio"
+            name="mode"
+            value="video"
+            [(ngModel)]="mode"
+            [disabled]="isProcessing"
+          />
+          <span>{{ 'youtubeExtractor.modes.video' | translate }}</span>
+        </label>
+      </fieldset>
+
+      <button
+        type="submit"
+        class="button button--primary extractor__submit"
+        [disabled]="isProcessing"
+      >
+        <span *ngIf="!isProcessing">
+          {{ mode === 'audio' ? ('youtubeExtractor.form.submitAudio' | translate) : ('youtubeExtractor.form.submitVideo' | translate) }}
+        </span>
+        <span *ngIf="isProcessing">
+          {{ 'youtubeExtractor.form.processing' | translate }}
+        </span>
+      </button>
+    </form>
+
+    @if (message(); as msg) {
+      <p
+        class="extractor__status"
+        [class.extractor__status--info]="msg.type === 'info'"
+        [class.extractor__status--success]="msg.type === 'success'"
+        [class.extractor__status--error]="msg.type === 'error'"
+      >
+        {{ msg.text }}
+      </p>
+    }
+
+    @if (isProcessing) {
+      <div class="extractor__loading" role="status" aria-live="polite">
+        <span class="extractor__loading-spinner" aria-hidden="true"></span>
+        <span class="extractor__loading-text">{{ 'youtubeExtractor.messages.processing' | translate }}</span>
+      </div>
+    }
+
+    @if (progress() !== null) {
+      <div class="extractor__progress" aria-live="polite">
+        <div class="extractor__progress-track" role="progressbar" [attr.aria-valuenow]="progress()" aria-valuemin="0" aria-valuemax="100">
+          <div class="extractor__progress-fill" [style.width.%]="progress() ?? 0"></div>
+        </div>
+        <div class="extractor__progress-meta">
+          <span class="extractor__progress-text">
+            {{ 'youtubeExtractor.messages.downloading' | translate:{ percent: progress() ?? 0 } }}
+          </span>
+          @if (totalBytes()) {
+            <span class="extractor__progress-bytes">
+              {{ formatBytes(downloadedBytes()) }} / {{ formatBytes(totalBytes()!) }}
+            </span>
+          }
+        </div>
+      </div>
+    }
+
+    <footer class="extractor__footer">
+      <p>{{ 'youtubeExtractor.disclaimer' | translate }}</p>
+      @if (lastFileName) {
+        <p class="extractor__filename">
+          {{ 'youtubeExtractor.lastDownload' | translate:{ fileName: lastFileName } }}
+        </p>
+      }
+    </footer>
+  </section>
+</div>
+
+

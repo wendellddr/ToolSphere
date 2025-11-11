@@ -1,0 +1,306 @@
+:host {
+  display: block;
+  padding: clamp(2rem, 5vw, 3.5rem) clamp(1.5rem, 4vw, 4rem);
+  min-height: 100vh;
+  background: radial-gradient(120% 120% at 50% 0%, rgba(61, 68, 255, 0.08), transparent 60%);
+}
+
+.extractor {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  color: var(--text-primary);
+}
+
+.extractor__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-secondary);
+  width: fit-content;
+}
+
+.extractor__header h1 {
+  margin-top: 0.8rem;
+  font-size: clamp(2rem, 4vw, 2.7rem);
+  font-weight: 700;
+}
+
+.extractor__subtitle {
+  margin-top: 0.75rem;
+  color: var(--text-secondary);
+  max-width: 58ch;
+  line-height: 1.6;
+}
+
+.extractor__body {
+  background: rgba(8, 8, 12, 0.9);
+  border-radius: var(--radius-lg, 1.2rem);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: clamp(1.6rem, 4vw, 2.4rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(6px);
+}
+
+.extractor__intro {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.extractor__form {
+  display: grid;
+  gap: 1rem;
+}
+
+.extractor__label {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.extractor__form input[type='url'] {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.9rem;
+  padding: 0.85rem 1.1rem;
+  color: var(--text-primary);
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+.extractor__form input[type='url']::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.extractor__form input[type='url']:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.18);
+}
+
+.extractor__form input[type='url']:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.extractor__hint {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.extractor__modes {
+  display: grid;
+  gap: 0.75rem;
+  border: none;
+  padding: 0;
+  margin: 1rem 0 0;
+}
+
+.extractor__modes legend {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.extractor__mode {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem 1rem;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.extractor__mode input[type='radio'] {
+  accent-color: var(--text-primary);
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.extractor__mode span {
+  color: var(--text-primary);
+  font-size: 0.95rem;
+}
+
+.extractor__mode:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.extractor__submit {
+  justify-self: start;
+  min-width: 210px;
+}
+
+.extractor__status {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  border-radius: 0.8rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.extractor__status--info {
+  border-color: rgba(80, 120, 255, 0.28);
+  background: rgba(80, 120, 255, 0.12);
+  color: rgba(201, 213, 255, 0.95);
+}
+
+.extractor__status--success {
+  border-color: rgba(76, 175, 80, 0.35);
+  background: rgba(76, 175, 80, 0.14);
+  color: #c9ffd0;
+}
+
+.extractor__status--error {
+  border-color: rgba(244, 67, 54, 0.35);
+  background: rgba(244, 67, 54, 0.14);
+  color: #ffc9c9;
+}
+
+.extractor__footer {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  display: grid;
+  gap: 0.4rem;
+}
+
+.extractor__filename {
+  color: var(--text-secondary);
+}
+
+.extractor__loading {
+  margin-top: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem 1.1rem;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(80, 120, 255, 0.32);
+  background: rgba(80, 120, 255, 0.14);
+  color: rgba(201, 213, 255, 0.95);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.extractor__loading-spinner {
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  border: 2px solid rgba(201, 213, 255, 0.25);
+  border-top-color: rgba(201, 213, 255, 0.95);
+  animation: extractor-spin 800ms linear infinite;
+}
+
+.extractor__loading-text {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+}
+
+.extractor__progress {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.extractor__progress-track {
+  position: relative;
+  width: 100%;
+  height: 0.6rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.extractor__progress-fill {
+  position: absolute;
+  inset: 0;
+  width: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgba(114, 162, 255, 0.95), rgba(160, 196, 255, 0.9));
+  transition: width 160ms ease-out;
+}
+
+.extractor__progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(201, 213, 255, 0.85);
+}
+
+.extractor__progress-bytes {
+  color: rgba(201, 213, 255, 0.65);
+}
+
+.button {
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: var(--transition);
+  padding: 0.75rem 1.4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid transparent;
+}
+
+.button--primary {
+  border-color: var(--text-primary);
+  background: var(--text-primary);
+  color: #0b0b0b;
+}
+
+.button--primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.button--primary:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 640px) {
+  :host {
+    padding: 1.8rem clamp(1rem, 5vw, 1.5rem);
+  }
+
+  .extractor__submit {
+    width: 100%;
+    justify-self: stretch;
+  }
+}
+
+@keyframes extractor-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+

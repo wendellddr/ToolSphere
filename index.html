@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PrismaCut | Remova o fundo das suas imagens</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="background-gradient" aria-hidden="true"></div>
+    <main class="page">
+      <header class="hero">
+        <p class="label">PrismaCut</p>
+        <h1>Remova o fundo das suas imagens em segundos</h1>
+        <p class="subtitle">
+          Faça upload de uma foto, deixe a IA detectar o recorte perfeito e baixe o resultado em PNG com transparência.
+        </p>
+      </header>
+
+      <section class="workspace">
+        <label class="dropzone" id="dropzone">
+          <input
+            type="file"
+            id="file-input"
+            accept="image/png,image/jpeg,image/webp, image/heic, image/heif"
+            aria-label="Escolher imagem para remover o fundo"
+            hidden
+          />
+          <div class="dropzone__illustration" aria-hidden="true">
+            <span class="dropzone__icon">⬆</span>
+            <span class="dropzone__glow"></span>
+          </div>
+          <div class="dropzone__text">
+            <strong>Arraste e solte</strong> uma imagem aqui
+            <span class="dropzone__separator">ou</span>
+            <button type="button" class="button button--ghost" id="select-button">
+              procurar arquivo
+            </button>
+          </div>
+          <p class="dropzone__hint">PNG, JPG ou WebP até 20 MB</p>
+        </label>
+
+        <div class="result" id="result" hidden>
+          <div class="preview">
+            <header>
+              <h2>Original</h2>
+              <span class="preview__badge" id="original-size-label"></span>
+            </header>
+            <div class="preview__frame">
+              <img src="" alt="Pré-visualização da imagem original" id="original-preview" />
+            </div>
+          </div>
+          <div class="preview">
+            <header>
+              <h2>Fundo removido</h2>
+              <span class="preview__badge preview__badge--success" id="output-status">processando…</span>
+            </header>
+            <div class="preview__frame">
+              <div class="checkerboard" aria-hidden="true"></div>
+              <img src="" alt="Resultado com fundo removido" id="output-preview" />
+              <div class="loader" id="loader" aria-live="polite" aria-busy="true">
+                <span class="loader__spinner"></span>
+                <span class="loader__text">Removendo fundo…</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions" id="actions" hidden>
+          <button class="button button--primary" id="download-button" type="button" disabled>
+            Baixar PNG
+          </button>
+          <button class="button button--secondary" id="clear-button" type="button">
+            Nova imagem
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Nenhum arquivo é enviado para o servidor.</p>
+    </footer>
+
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>
+

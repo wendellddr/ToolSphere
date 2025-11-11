@@ -1,0 +1,31 @@
+.language-selector {
+  display: inline-flex;
+  gap: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.25rem 0.4rem;
+  background: var(--bg-surface);
+}
+
+.language-selector__button {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  transition: var(--transition);
+}
+
+.language-selector__button:hover {
+  color: var(--text-primary);
+}
+
+.language-selector__button--active {
+  background: var(--text-primary);
+  color: #0b0b0b;
+}
+

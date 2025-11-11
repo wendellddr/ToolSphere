@@ -1,0 +1,71 @@
+<div class="layout">
+  <header class="masthead">
+    <app-logo />
+    <nav
+      class="masthead__nav"
+      [attr.aria-label]="'navigation.tools' | translate"
+    >
+      <a
+        class="masthead__link"
+        routerLink="/"
+        routerLinkActive="masthead__link--active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        {{ 'navigation.home' | translate }}
+      </a>
+      <div class="tools-menu">
+        <button
+          class="tools-menu__trigger"
+          type="button"
+          aria-haspopup="true"
+        >
+          {{ 'navigation.tools' | translate }}
+          <span class="tools-menu__chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="tools-menu__panel" role="menu">
+          <p class="tools-menu__title">{{ 'toolsMenu.moreOptions' | translate }}</p>
+          <ul class="tools-menu__list">
+            @for (tool of tools; track tool.id) {
+              <li>
+                <a
+                  class="tools-menu__link"
+                  [routerLink]="tool.route"
+                  role="menuitem"
+                >
+                  <span class="tools-menu__icon" aria-hidden="true">{{ tool.icon }}</span>
+                  <span>{{ tool.titleKey | translate }}</span>
+                </a>
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+      <a class="masthead__link" routerLink="/about" routerLinkActive="masthead__link--active">
+        {{ 'navigation.about' | translate }}
+      </a>
+    </nav>
+    <app-language-selector />
+  </header>
+
+  <section class="intro">
+    <p class="intro__eyebrow">{{ 'navigation.tools' | translate }}</p>
+    <h1 class="intro__headline">{{ 'hero.headline' | translate }}</h1>
+    <p class="intro__description">{{ 'hero.subtitle' | translate }}</p>
+    <div class="intro__cta">
+      <a class="button button--ghost" routerLink="/about">{{ 'app.about' | translate }}</a>
+    </div>
+  </section>
+
+  <nav
+    class="menu"
+    [attr.aria-label]="'navigation.tools' | translate"
+  >
+    @for (tool of tools; track tool.id) {
+      <a class="menu__link" [routerLink]="tool.route">
+        <span class="menu__icon" aria-hidden="true">{{ tool.icon }}</span>
+        <span class="menu__title">{{ tool.titleKey | translate }}</span>
+      </a>
+    }
+  </nav>
+</div>
+

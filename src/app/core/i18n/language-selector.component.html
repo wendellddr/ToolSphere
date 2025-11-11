@@ -1,0 +1,14 @@
+<div class="language-selector">
+  @for (language of languages; track language.code) {
+    <button
+      type="button"
+      class="language-selector__button"
+      [class.language-selector__button--active]="current() === language.code"
+      (click)="setLanguage(language.code)"
+      [attr.aria-label]="language.label"
+    >
+      {{ language.code }}
+    </button>
+  }
+</div>
+

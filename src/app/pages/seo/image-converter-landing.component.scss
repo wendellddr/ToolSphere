@@ -1,0 +1,142 @@
+.landing {
+  width: min(720px, 92vw);
+  margin: clamp(3rem, 8vw, 5rem) auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 4vw, 3rem);
+  color: var(--text-primary);
+}
+
+.landing__header {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  text-align: center;
+}
+
+.landing__eyebrow {
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.landing__header h1 {
+  font-size: clamp(2.4rem, 6vw, 3.2rem);
+  line-height: 1.2;
+}
+
+.landing__header p {
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.landing__cta {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.landing__section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: clamp(1.5rem, 4vw, 2rem);
+}
+
+.landing__section h2 {
+  font-size: 1.5rem;
+}
+
+.landing__section p,
+.landing__section li {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.landing__section ul,
+.landing__section ol {
+  display: grid;
+  gap: 0.5rem;
+  padding-left: 1.25rem;
+}
+
+.faq {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.faq h2 {
+  font-size: 1.5rem;
+}
+
+.faq article {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: clamp(1.3rem, 3vw, 1.8rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.faq h3 {
+  font-size: 1.05rem;
+}
+
+.faq p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.landing__footer {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.landing__footer h2 {
+  font-size: 1.6rem;
+}
+
+.button {
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: var(--transition);
+  padding: 0.85rem 1.6rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.button--primary {
+  border: 1px solid var(--text-primary);
+  background: var(--text-primary);
+  color: #0b0b0b;
+}
+
+.button--ghost {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-primary);
+}
+
+.button--ghost:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.button--primary:hover {
+  transform: translateY(-2px);
+}
+

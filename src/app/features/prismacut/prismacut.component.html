@@ -1,0 +1,88 @@
+<div class="background-gradient" aria-hidden="true"></div>
+
+<main class="page">
+  <header class="hero">
+    <p class="label">{{ 'tools.prismacut.title' | translate }}</p>
+    <h1>{{ 'prismacut.title' | translate }}</h1>
+    <p class="subtitle">
+      {{ 'hero.subtitle' | translate }}
+    </p>
+  </header>
+
+  <section class="workspace">
+    <label
+      class="dropzone"
+      [class.dropzone--dragging]="isDragging"
+      (dragenter)="onDragEnter($event)"
+      (dragover)="onDragOver($event)"
+      (dragleave)="onDragLeave($event)"
+      (drop)="onDrop($event)"
+      (click)="onDropzoneClick()"
+    >
+      <input
+        #fileInput
+        type="file"
+        accept="image/png,image/jpeg,image/webp,image/heic,image/heif"
+        [attr.aria-label]="'prismacut.cta.browse' | translate"
+        (change)="onFileSelected($event)"
+        hidden
+      />
+      <div class="dropzone__illustration" aria-hidden="true">
+        <span class="dropzone__icon">⬆</span>
+        <span class="dropzone__glow"></span>
+      </div>
+      <div class="dropzone__text">
+        <strong>{{ 'prismacut.cta.drag' | translate }}</strong>
+        <span class="dropzone__separator">{{ 'prismacut.cta.or' | translate }}</span>
+        <button type="button" class="button button--ghost" (click)="onSelectButton($event)">
+          {{ 'prismacut.cta.browse' | translate }}
+        </button>
+      </div>
+      <p class="dropzone__hint">{{ 'prismacut.hint' | translate }}</p>
+    </label>
+
+    <div class="result" *ngIf="showResult">
+      <div class="preview">
+        <header>
+          <h2>{{ 'prismacut.original' | translate }}</h2>
+          <span class="preview__badge" *ngIf="originalSizeLabel">{{ originalSizeLabel }}</span>
+        </header>
+        <div class="preview__frame">
+          <img [src]="originalObjectUrl || ''" [alt]="'prismacut.original' | translate" />
+        </div>
+      </div>
+      <div class="preview">
+        <header>
+          <h2>{{ 'prismacut.output' | translate }}</h2>
+          <span
+            class="preview__badge"
+            [class.preview__badge--success]="statusSuccess"
+            [class.preview__badge--error]="statusError"
+          >{{ statusText }}</span>
+        </header>
+        <div class="preview__frame">
+          <div class="checkerboard" aria-hidden="true"></div>
+          <img [src]="processedObjectUrl || ''" [alt]="('prismacut.output' | translate) + ' ' + latestFileName" />
+          <div class="loader" *ngIf="isProcessing" aria-live="polite" aria-busy="true">
+            <span class="loader__spinner"></span>
+            <span class="loader__text">{{ 'prismacut.status.processing' | translate }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions" *ngIf="showActions">
+      <button class="button button--primary" type="button" [disabled]="!canDownload" (click)="downloadResult()">
+        {{ 'prismacut.actions.download' | translate }}
+      </button>
+      <button class="button button--secondary" type="button" (click)="clear()">
+        {{ 'prismacut.actions.new' | translate }}
+      </button>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>{{ 'prismacut.footer' | translate }}</p>
+</footer>
+

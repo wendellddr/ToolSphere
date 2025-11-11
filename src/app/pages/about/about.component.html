@@ -1,0 +1,49 @@
+<div class="background-gradient" aria-hidden="true"></div>
+
+<main class="about">
+  <header class="hero">
+    <p class="hero__eyebrow">{{ 'navigation.about' | translate }}</p>
+    <h1>{{ 'about.headline' | translate }}</h1>
+    <p class="hero__subtitle">
+      {{ 'hero.subtitle' | translate }}
+    </p>
+    <div class="hero__actions">
+      <a class="button button--primary" routerLink="/" [state]="{ lastTool: 'prismacut' }">{{ 'navigation.tools' | translate }}</a>
+      <a class="button button--ghost" routerLink="/tools/format-switch">{{ 'tools.formatSwitch.title' | translate }}</a>
+    </div>
+  </header>
+
+  <section class="highlights">
+    @for (highlight of highlights; track highlight.titleKey) {
+      <article class="highlight">
+        <span class="highlight__icon" aria-hidden="true">{{ highlight.icon }}</span>
+        <h2>{{ highlight.titleKey | translate }}</h2>
+        <p>{{ highlight.descriptionKey | translate }}</p>
+      </article>
+    }
+  </section>
+
+  <section class="roadmap">
+    <h2>{{ 'about.roadmap.title' | translate }}</h2>
+    <p class="roadmap__intro">
+      {{ 'about.roadmap.intro' | translate }}
+    </p>
+    <ol>
+      @for (step of roadmapSteps; track step.phaseKey) {
+        <li>
+          <strong>{{ step.phaseKey | translate }}</strong>
+          <span>{{ step.copyKey | translate }}</span>
+        </li>
+      }
+    </ol>
+    <a
+      class="roadmap__cta"
+      href="https://github.com/"
+      target="_blank"
+      rel="noreferrer"
+    >
+      {{ 'about.roadmap.cta' | translate }}
+    </a>
+  </section>
+</main>
+
